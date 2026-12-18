@@ -1,0 +1,17 @@
+INDIAN STOCK MARKET - DATA QUALITY REPORT
+==================================================
+Total records: 547291
+Exact duplicates: 0
+Duplicate keys: 0
+Invalid dates: 0
+Suspicious records: 0
+
+Issue counts:
+invalid_date        0
+duplicate_key       0
+invalid_price       0
+invalid_volume      0
+invalid_trades      0
+invalid_turnover    0
+invalid_high        0
+invalid_low         0
