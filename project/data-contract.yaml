@@ -1,0 +1,51 @@
+dataContractSpecification: 0.9.3
+
+id: cleaned-employee-data-v1
+
+info:
+  title: Cleaned Employee Dataset Contract
+  owner: data-engineering
+  producer: student-data-team
+  consumer: BI-dashboard
+  description: Data quality agreement for employee analytics.
+
+models:
+  employees:
+    type: table
+    description: Employee information for analytics.
+
+    fields:
+      Name:
+        type: string
+        required: true
+        classification: personal
+        pii: true
+
+      Age:
+        type: number
+        required: true
+        minimum: 18
+        maximum: 100
+        classification: internal
+
+      Salary:
+        type: number
+        required: true
+        minimum: 0
+        classification: confidential
+
+      City:
+        type: string
+        required: true
+        classification: internal
+
+privacy:
+  pii_columns:
+    - Name
+  masking_strategy: Mask names in shared reports.
+  salary_strategy: Restrict access to authorised users.
+
+quality:
+  required_completeness: 100%
+  required_uniqueness: 100%
+  validation: All 8 Great Expectations checks must pass.
